@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>ล้อหมุน ร้านซ่อมจักรยาน (เว็บตัวอย่าง)</title>
+  <meta name="description" content="เว็บตัวอย่างของร้านซ่อมจักรยานสมมติ จัดทำโดยชญานนท์ สายมงคล">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <p class="sample-bar"><span><strong>เว็บตัวอย่าง</strong> ร้านนี้ไม่มีอยู่จริง</span> <a href="../../index.html#work">กลับไปดูผลงาน</a></p>
+
+  <header class="top wrap">
+    <a class="brand" href="#top">ล้อหมุน</a>
+    <nav aria-label="เมนูหลัก">
+      <a href="#visit">เวลาเปิดร้าน</a>
+      <a href="#faq">คำถามที่พบบ่อย</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="planner">
+          <div class="intro">
+            <h1><span>จักรยานเสียตรงไหน</span> <span>แตะตรงนั้น</span></h1>
+            <p class="lead">เลือกจุดที่อยากให้ซ่อม แล้วดูราคากับเวลาโดยประมาณได้ทันที</p>
+          </div>
+          <div class="bike">
+            <svg viewBox="0 0 640 400" role="img" aria-label="ภาพวาดจักรยาน">
+              <g fill="none" stroke="#14213d" stroke-linecap="round" stroke-linejoin="round">
+                <g class="wheel" style="transform-origin: 150px 270px">
+                  <circle cx="150" cy="270" r="108" stroke-width="13"/>
+                  <path stroke-width="2" d="M150 168V372M48 270H252M78 198L222 342M222 198L78 342"/>
+                </g>
+                <g class="wheel" style="transform-origin: 490px 270px">
+                  <circle cx="490" cy="270" r="108" stroke-width="13"/>
+                  <path stroke-width="2" d="M490 168V372M388 270H592M418 198L562 342M562 198L418 342"/>
+                </g>
+                <path stroke="#1746d1" stroke-width="13" d="M300 275L262 145L440 130L452 165L300 275L150 270L262 145M452 165L490 270"/>
+                <path stroke-width="10" d="M262 145L252 108M440 130L432 88"/>
+                <path stroke-width="16" d="M214 104H284"/>
+                <path stroke-width="11" d="M432 88H470Q492 92 484 116"/>
+                <path stroke-width="4" d="M150 256L300 247M150 284L300 303"/>
+                <circle cx="300" cy="275" r="28" stroke-width="8"/>
+                <path stroke-width="9" d="M300 275L326 328M312 330H342"/>
+              </g>
+            </svg>
+            <button type="button" class="spot" data-id="seat" style="left:38%;top:14%">เบาะ</button>
+            <button type="button" class="spot" data-id="brake" style="left:74%;top:14%">เบรก</button>
+            <button type="button" class="spot" data-id="gear" style="left:23.5%;top:67.5%">เกียร์</button>
+            <button type="button" class="spot" data-id="chain" style="left:45%;top:88%">โซ่</button>
+            <button type="button" class="spot" data-id="wheel" style="left:76.5%;top:67.5%">ล้อ</button>
+            <button type="button" class="spot" data-id="tire" style="left:91%;top:92%">ยาง</button>
+          </div>
+
+          <form class="ticket" id="ticket">
+            <h2>ใบรายการซ่อม</h2>
+            <ul id="service-list"></ul>
+            <div class="total" aria-live="polite">
+              <p><span>รวมโดยประมาณ</span> <strong id="total-price">0 บาท</strong></p>
+              <p><span>ใช้เวลา</span> <span id="total-time">ยังไม่ได้เลือก</span></p>
+            </div>
+            <button type="submit" id="copy" disabled>คัดลอกรายการ</button>
+            <p class="copy-status" id="copy-status" role="status"></p>
+            <textarea id="copy-text" rows="6" readonly hidden aria-label="ข้อความรายการซ่อม"></textarea>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit wrap" id="visit">
+      <h2>แวะมาที่ร้าน</h2>
+      <div class="visit-grid">
+        <table>
+          <caption>เวลาเปิดร้าน</caption>
+          <tbody>
+            <tr><th scope="row">จันทร์ ถึง ศุกร์</th><td>9.00 – 18.00 น.</td></tr>
+            <tr><th scope="row">เสาร์</th><td>9.00 – 16.00 น.</td></tr>
+            <tr><th scope="row">อาทิตย์</th><td>ปิด</td></tr>
+          </tbody>
+        </table>
+        <div>
+          <p>งานเล็กนั่งรอรับได้เลย งานที่ต้องรออะไหล่ ช่างจะบอกวันรับก่อนเริ่มซ่อม</p>
+          <p>ถ้าตรวจแล้วเจอจุดอื่นที่ต้องซ่อมเพิ่ม ร้านจะถามก่อนทุกครั้ง</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="wrap">
+        <h2>คำถามที่พบบ่อย</h2>
+        <details><summary>ราคารวมอะไหล่ไหม</summary><p>ราคาในใบรายการเป็นค่าแรง ค่าอะไหล่คิดแยกตามรุ่นที่ใช้</p></details>
+        <details><summary>ต้องนัดก่อนไหม</summary><p>ไม่ต้องนัด ถ้าซ่อมหลายจุด มาช่วงเช้าจะได้รับรถเร็วกว่า</p></details>
+        <details><summary>รับซ่อมจักรยานเด็กไหม</summary><p>รับทุกขนาด ตั้งแต่จักรยานเด็กจนถึงเสือหมอบ</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>ชื่อร้าน ราคา และเวลาเปิดในหน้านี้สมมติขึ้นทั้งหมด เพื่อแสดงตัวอย่างงานทำเว็บไซต์ของ <a href="../../index.html">ชญานนท์ สายมงคล</a></p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

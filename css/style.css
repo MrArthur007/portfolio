@@ -1,0 +1,133 @@
+:root {
+  --navy: #101a2e;
+  --navy-line: #34425f;
+  --amber: #ffb454;
+  --amber-hover: #ffc679;
+  --paper: #f2f5fa;
+  --white: #ffffff;
+  --ink: #17213a;
+  --muted: #55617c;
+  --line: #d3dae7;
+  --on-navy: #f4f6fb;
+  --on-navy-muted: #b9c4db;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+
+body {
+  font-family: "IBM Plex Sans Thai", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+h1, h2, h3 { font-weight: 700; line-height: 1.35; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); margin: 0; }
+p { text-wrap: pretty; }
+.keep { white-space: nowrap; } /* กันคำไทยถูกตัดกลางคำ */
+
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+
+.skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 1100; padding: .5rem 1rem; background: var(--amber); color: var(--navy); }
+.skip-link:focus { top: 1rem; }
+
+/* เมนู */
+.site-header { position: sticky; top: 0; z-index: 1000; background: var(--navy); border-bottom: 1px solid var(--navy-line); }
+.site-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+.site-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--on-navy); text-decoration: none; white-space: nowrap; }
+.site-nav a:hover { color: var(--amber); }
+.site-name { font-weight: 600; }
+.site-menu { display: flex; gap: clamp(1rem, 3vw, 2rem); margin: 0; padding: 0; list-style: none; }
+
+/* แนะนำตัว */
+.hero { padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(4rem, 9vw, 7rem); background: var(--navy); color: var(--on-navy); }
+.hero h1 { margin: 0; font-size: clamp(3.1rem, 9vw, 6.25rem); line-height: 1.25; }
+.hero h1 span { display: block; }
+.hero h1 span:last-child { color: var(--amber); }
+.hero-en { margin: .75rem 0 0; font-size: 1.25rem; color: var(--on-navy-muted); }
+.hero-lead { max-width: 34rem; margin: 1.75rem 0 0; font-size: clamp(1.125rem, 2vw, 1.3rem); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+
+.button { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0 1.75rem; border: 2px solid transparent; border-radius: .5rem; font-weight: 600; text-decoration: none; }
+.button-primary { background: var(--amber); color: var(--navy); }
+.button-primary:hover { background: var(--amber-hover); }
+.button-quiet { border-color: var(--navy-line); color: var(--on-navy); }
+.button-quiet:hover { border-color: var(--amber); }
+
+.profile { margin: 0; border-top: 1px solid var(--navy-line); }
+.profile > div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--navy-line); }
+.profile dt { font-weight: 400; color: var(--on-navy-muted); }
+.profile dd { margin: 0; font-weight: 500; }
+.profile small { display: block; font-size: 1rem; font-weight: 400; color: var(--on-navy-muted); }
+
+/* ผลงาน */
+.work { padding: clamp(4rem, 8vw, 6.5rem) 0; }
+.section-lead { margin: .5rem 0 0; color: var(--muted); }
+.project { margin-top: 3rem; }
+.project + .project { margin-top: clamp(4.5rem, 9vw, 7rem); }
+
+.shot { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: .75rem; background: var(--white); cursor: zoom-in; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot-hint { position: absolute; right: 1rem; bottom: 1rem; padding: .35rem .9rem; border-radius: .4rem; background: var(--navy); color: var(--on-navy); font-size: .95rem; }
+.shot:hover .shot-hint, .shot:focus-visible .shot-hint { background: var(--amber); color: var(--navy); }
+
+.sample-tag { display: inline-block; padding: .1rem .7rem; border-radius: .4rem; background: var(--amber); color: var(--navy); font-size: 1rem; font-weight: 600; vertical-align: middle; white-space: nowrap; }
+.project-body { margin-top: .5rem; }
+.project h3 { margin: 0 0 .75rem; font-size: clamp(1.45rem, 2.6vw, 1.85rem); }
+.project-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 3px; text-underline-offset: .4em; }
+.project-link:hover { color: var(--ink); text-decoration-color: var(--ink); }
+.project-note { margin: .25rem 0 0; font-size: 1rem; color: var(--muted); }
+
+.feature-list { margin: 0; padding: 0; list-style: none; }
+.feature-list li { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.feature-list li:first-child { padding-top: 0; }
+.tech { margin: 1rem 0 0; font-weight: 500; }
+.tech span { margin-right: .5rem; font-weight: 400; color: var(--muted); }
+
+/* งานที่รับ */
+.services { padding: clamp(4rem, 8vw, 6rem) 0; background: var(--white); }
+.service-list { margin: 0; }
+.service-list > div { padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+.service-list > div:first-child { padding-top: .5rem; }
+.service-list > div:last-child { border-bottom: 0; }
+.service-list dt { font-size: 1.3rem; font-weight: 600; }
+.service-list dd { margin: .25rem 0 0; color: var(--muted); }
+
+/* ขั้นตอนทำงาน */
+.process { padding: clamp(4rem, 8vw, 6rem) 0; }
+.step-list { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.step-list li { position: relative; padding: 1.1rem 0 1.1rem 3.5rem; border-bottom: 1px solid var(--line); counter-increment: step; }
+.step-list li:first-child { padding-top: .5rem; }
+.step-list li:last-child { border-bottom: 0; }
+.step-list li::before { content: counter(step); position: absolute; left: 0; font-size: 1.3rem; font-weight: 700; }
+.step-list strong { display: block; font-size: 1.3rem; font-weight: 600; }
+.step-list span { color: var(--muted); }
+
+/* ติดต่อ */
+.contact { padding: clamp(4rem, 8vw, 6rem) 0 2rem; background: var(--navy); color: var(--on-navy); }
+.contact-lead { max-width: 44rem; margin: .75rem 0 2rem; font-size: 1.2rem; color: var(--on-navy-muted); }
+.contact-list { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin: 0; padding: 0; list-style: none; }
+.contact-list span { display: block; color: var(--on-navy-muted); }
+.contact-list a, .contact-list strong { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1.3rem; font-weight: 600; color: var(--amber); overflow-wrap: anywhere; }
+.contact-empty { margin: 0; padding: 1rem 1.25rem; border: 1px dashed var(--amber); border-radius: .5rem; color: var(--amber); }
+.copyright { margin: 4rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--navy-line); color: var(--on-navy-muted); }
+
+/* ภาพเต็ม */
+.modal-title { font-size: 1.2rem; }
+.modal-body { background: var(--paper); overflow: auto; }
+.modal-body img { display: block; width: 100%; min-width: 60rem; max-width: 125rem; height: auto; margin: 0 auto; }
+
+@media (max-width: 575px) {
+  .shot-hint { right: .5rem; bottom: .5rem; padding: .1rem .6rem; font-size: .875rem; }
+  .profile > div { grid-template-columns: 6.5rem 1fr; }
+}
+
+@media (max-width: 374px) {
+  .site-nav .site-name { display: none; }
+  .site-menu { width: 100%; justify-content: space-between; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
